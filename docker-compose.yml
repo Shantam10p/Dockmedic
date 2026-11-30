@@ -88,6 +88,8 @@ services:
       REDIS_EXPORTER_CHECK_SINGLE_KEYS: db0=orders
     depends_on:
       - redis
+    labels:
+      com.gaiaadm.pumba.skip: "true"
 
   prometheus:
     image: prom/prometheus
@@ -96,6 +98,8 @@ services:
       - promdata:/prometheus
     ports:
       - "9090:9090"
+    labels:
+      com.gaiaadm.pumba.skip: "true"
 
   grafana:
     image: grafana/grafana
@@ -106,6 +110,14 @@ services:
       - "3000:3000"
     depends_on:
       - prometheus
+    labels:
+      com.gaiaadm.pumba.skip: "true"
+
+  pumba:
+    image: ghcr.io/alexei-led/pumba
+    profiles: ["chaos"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
   pgdata:
